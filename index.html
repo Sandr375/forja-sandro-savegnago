@@ -70,8 +70,8 @@ body::after{
 
 /* ---------- HERO ---------- */
 /* --ph = altura da foto: pensada para que foto + logo + título + data/local + botão caibam na primeira tela */
-.hero{position:relative;padding:0 0 40px;overflow:hidden;isolation:isolate;--ph:min(54vh,133vw,640px)}
-@supports (height:1svh){.hero{--ph:min(54svh,133vw,640px)}}
+.hero{position:relative;padding:0 0 40px;overflow:hidden;isolation:isolate;--ph:min(60vh,140vw,700px)}
+@supports (height:1svh){.hero{--ph:min(60svh,140vw,700px)}}
 #embers{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .hero::before{ /* brilho de fundo */
   content:"";position:absolute;left:50%;top:38%;width:900px;height:900px;transform:translate(-50%,-50%);
@@ -101,10 +101,10 @@ body::after{
 }
 @keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.03)}}
 .portrait img.sandro{
-  position:absolute;left:50%;top:-2%;transform:translateX(-50%);
-  height:158%;width:auto;max-width:none;
-  -webkit-mask-image:linear-gradient(to bottom,#000 48%,transparent 64%);
-  mask-image:linear-gradient(to bottom,#000 48%,transparent 64%);
+  position:absolute;left:50%;top:-3%;transform:translateX(-50%);
+  height:172%;width:auto;max-width:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 44%,transparent 60%);
+  mask-image:linear-gradient(to bottom,#000 44%,transparent 60%);
   filter:drop-shadow(0 0 34px rgba(255,120,30,.3)) contrast(1.04) saturate(1.05);
   animation:rise 1.3s cubic-bezier(.2,.8,.2,1) both;
 }
@@ -547,7 +547,7 @@ footer{border-top:1px solid rgba(255,140,50,.12);padding:30px 0 110px;text-align
     <h2 class="h2 rv d1">Conheça <span class="gold">Sandro Savegnago</span></h2>
 
     <div class="mentor-photo sx" id="mentorPhoto">
-      <img src="sandro-conheca.webp" alt="Sandro Savegnago" width="900" height="1125" loading="lazy">
+      <img src="sandro-palco.webp" alt="Sandro Savegnago no palco" width="900" height="1125" loading="lazy">
       <div class="tag">Sandro Savegnago</div>
     </div>
 
