@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORJA — Sandro Savegnago · 12/12/2026 · Ribeirão Preto</title>
+<meta name="description" content="FORJA — Forjando Empresários Fortes. Sábado, 12 de dezembro de 2026, em Ribeirão Preto-SP. Exclusivo para donos de empresas com 5 a 500 funcionários.">
+<meta property="og:title" content="FORJA — Sandro Savegnago">
+<meta property="og:description" content="Imagine conquistar até 5 anos de resultados em até 12 meses. 12/12/2026 · Ribeirão Preto-SP.">
+<meta property="og:image" content="logo-forja.webp">
+<meta name="theme-color" content="#0a0705">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0705;
+  --bg2:#120c08;
+  --card:#17100b;
+  --line:rgba(255,140,50,.18);
+  --orange:#ff7a1a;
+  --orange2:#ff9a3c;
+  --ember:#e8540c;
+  --gold1:#f6d79a;
+  --gold2:#d9a24f;
+  --gold3:#9c6526;
+  --text:#f3ece4;
+  --muted:#b5a698;
+  --max:780px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+
+/* grão de filme, igual ao cartaz */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px;position:relative}
+.h-font{font-family:Montserrat,sans-serif}
+
+.gold{
+  background:linear-gradient(100deg,var(--gold3) 0%,var(--gold2) 22%,var(--gold1) 45%,var(--gold2) 60%,var(--gold3) 85%,var(--gold2) 100%);
+  background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 6s linear infinite;
+}
+.orange{color:var(--orange)}
+@keyframes shine{to{background-position:-250% 0}}
+
+/* ---------- faixa topo ---------- */
+.topbar{
+  position:relative;z-index:5;
+  background:linear-gradient(90deg,#c2410c,var(--orange),#c2410c);
+  color:#140a03;text-align:center;
+  font:800 12px/1.35 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+  padding:11px 16px;
+}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:34px 0 40px;overflow:hidden;isolation:isolate}
+#embers{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero::before{ /* brilho de fundo */
+  content:"";position:absolute;left:50%;top:38%;width:900px;height:900px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,110,20,.22),rgba(255,110,20,0) 60%);z-index:-2;
+}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:220px;z-index:-1;
+  background:linear-gradient(to top,rgba(232,84,12,.20),transparent);
+}
+
+.portrait{position:relative;width:min(100%,430px);margin:0 auto;aspect-ratio:4/5}
+.arch{ /* o arco laranja atrás da foto, como no cartaz */
+  position:absolute;left:12%;right:12%;top:8%;bottom:6%;
+  border-radius:160px 160px 18px 18px;
+  background:linear-gradient(180deg,rgba(255,138,40,.0) 0%,rgba(255,122,26,.55) 45%,rgba(200,70,10,.85) 100%);
+  filter:blur(18px);
+  animation:breathe 4.5s ease-in-out infinite;
+}
+.arch-line{
+  position:absolute;left:12%;right:12%;top:8%;bottom:6%;
+  border-radius:160px 160px 18px 18px;
+  border:1px solid rgba(255,160,70,.45);
+  box-shadow:0 0 40px rgba(255,122,26,.35),inset 0 0 40px rgba(255,122,26,.15);
+}
+@keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.03)}}
+.portrait img.sandro{
+  position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  height:100%;width:auto;max-width:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 99%);
+  mask-image:linear-gradient(to bottom,#000 70%,transparent 99%);
+  filter:drop-shadow(0 0 30px rgba(255,120,30,.25));
+  animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes rise{from{opacity:0;transform:translate(-50%,30px)}to{opacity:1;transform:translate(-50%,0)}}
+
+.logo{width:min(84%,440px);margin:calc(min(100vw - 44px, 430px) * -.6) auto 0;position:relative;z-index:2;
+  filter:drop-shadow(0 0 28px rgba(255,130,30,.45));
+  animation:logoIn 1.3s .35s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes logoIn{from{opacity:0;transform:scale(.9) translateY(20px);filter:drop-shadow(0 0 0 rgba(255,130,30,0)) brightness(2)}to{opacity:1;transform:none}}
+
+.meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px 0 0}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--line);background:rgba(255,122,26,.07);
+  padding:9px 16px;border-radius:999px;
+  font:700 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold1);
+}
+.chip svg{width:16px;height:16px;stroke:var(--orange)}
+
+.hero h1{
+  font:900 clamp(30px,7.4vw,54px)/1.08 Montserrat,sans-serif;
+  text-align:center;text-transform:uppercase;letter-spacing:-.01em;
+  margin:30px auto 0;max-width:680px;
+}
+.hero .lead{text-align:center;color:var(--muted);font-size:clamp(16px,2.4vw,19px);max-width:560px;margin:20px auto 0}
+
+/* ---------- botões ---------- */
+.btn{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:460px;margin:30px auto 0;
+  padding:19px 26px;border-radius:14px;
+  font:900 clamp(13px,3.7vw,18px)/1 Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;
+  color:#1a0b02;
+  background:linear-gradient(180deg,#ffb257 0%,var(--orange) 45%,#e2560c 100%);
+  box-shadow:0 10px 30px -8px rgba(255,110,20,.7),inset 0 1px 0 rgba(255,255,255,.45);
+  overflow:hidden;transition:transform .2s,box-shadow .2s;
+  animation:pulse 2.6s ease-in-out infinite;
+}
+.btn::after{ /* brilho passando */
+  content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite;
+}
+.btn svg{width:20px;height:20px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(255,110,20,.9),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn:hover svg{transform:translateX(4px)}
+@keyframes pulse{0%,100%{box-shadow:0 10px 30px -8px rgba(255,110,20,.7),0 0 0 0 rgba(255,122,26,.45),inset 0 1px 0 rgba(255,255,255,.45)}50%{box-shadow:0 10px 30px -8px rgba(255,110,20,.7),0 0 0 12px rgba(255,122,26,0),inset 0 1px 0 rgba(255,255,255,.45)}}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+.btn-note{text-align:center;font-size:13px;color:var(--muted);margin-top:12px}
+
+/* ---------- contagem ---------- */
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:460px;margin:34px auto 0}
+.cd{background:linear-gradient(180deg,#1c130c,#120b06);border:1px solid var(--line);border-radius:14px;padding:14px 4px;text-align:center}
+.cd b{display:block;font:800 clamp(24px,6vw,34px)/1 Montserrat,sans-serif;color:var(--text)}
+.cd span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- faixa rolando ---------- */
+.band{
+  position:relative;background:linear-gradient(90deg,#d9500b,var(--orange),#d9500b);
+  color:#160903;overflow:hidden;padding:15px 0;transform:rotate(-1.5deg);margin:22px -10px 0;
+  box-shadow:0 0 50px rgba(255,110,20,.35);
+}
+.band-track{display:flex;width:max-content;animation:marquee 26s linear infinite}
+.band-track span{font:900 15px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;padding-right:28px;display:flex;align-items:center;gap:28px}
+.band-track img{width:34px;height:auto;filter:brightness(.15)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- seções ---------- */
+section{padding:86px 0;position:relative}
+.eyebrow{display:block;text-align:center;font:700 12px Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
+.h2{font:800 clamp(28px,6vw,42px)/1.15 Montserrat,sans-serif;text-align:center;letter-spacing:-.01em}
+.sub{text-align:center;color:var(--muted);font-size:17px;max-width:560px;margin:16px auto 0}
+.divider{width:60px;height:2px;margin:22px auto 0;background:linear-gradient(90deg,transparent,var(--orange),transparent)}
+
+/* dor */
+.pains{list-style:none;margin:40px auto 0;display:grid;gap:12px}
+.pains li{
+  display:flex;gap:16px;align-items:flex-start;
+  background:linear-gradient(90deg,rgba(255,122,26,.07),rgba(255,122,26,.01));
+  border:1px solid var(--line);border-left:3px solid var(--orange);
+  border-radius:12px;padding:18px 20px;font-size:17px;
+}
+.pains .x{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,122,26,.15);color:var(--orange);font-weight:800}
+.yes{
+  margin:34px auto 0;text-align:center;
+  font:800 clamp(20px,4.6vw,27px)/1.3 Montserrat,sans-serif;
+}
+
+/* pilares */
+.pillars{display:grid;gap:14px;margin-top:44px}
+.pillar{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#1b120b,#110a06);
+  border:1px solid var(--line);border-radius:18px;padding:24px 22px 24px 86px;
+  transition:transform .3s,border-color .3s;
+}
+.pillar::before{ /* luz que segue o mouse */
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;
+  background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,122,26,.16),transparent 45%);
+}
+.pillar:hover{transform:translateY(-3px);border-color:rgba(255,140,50,.5)}
+.pillar:hover::before{opacity:1}
+.pillar .ic{
+  position:absolute;left:22px;top:24px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(160deg,rgba(255,154,60,.25),rgba(232,84,12,.12));border:1px solid rgba(255,140,50,.35);
+  box-shadow:0 0 20px rgba(255,122,26,.18);
+}
+.pillar .ic svg{width:24px;height:24px;stroke:var(--orange2)}
+.pillar h3{font:800 19px/1.25 Montserrat,sans-serif;color:var(--gold1);margin-bottom:6px;position:relative}
+.pillar p{color:var(--muted);font-size:16px;position:relative}
+
+.transform{
+  margin-top:28px;padding:28px 26px;border-radius:18px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,122,26,.18),rgba(255,122,26,.03));
+  border:1px solid rgba(255,140,50,.4);
+}
+.transform::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--gold1),var(--orange))}
+.transform small{display:block;font:800 12px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+.transform p{font:700 clamp(18px,4vw,22px)/1.4 Montserrat,sans-serif}
+
+/* cartão do evento (como o cartão de oferta do modelo) */
+.ticket-sec{background:radial-gradient(ellipse at 50% 30%,rgba(255,110,20,.13),transparent 60%)}
+.ticket{
+  position:relative;margin:44px auto 0;max-width:520px;border-radius:24px;padding:2px;
+  background:conic-gradient(from var(--ang,0deg),rgba(255,122,26,.15),var(--orange),var(--gold1),rgba(255,122,26,.15) 40%,rgba(255,122,26,.15));
+  animation:spin 6s linear infinite;
+  box-shadow:0 30px 80px -30px rgba(255,110,20,.55);
+}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--ang:360deg}}
+.ticket-in{background:linear-gradient(180deg,#1a110a,#0e0805);border-radius:22px;padding:34px 26px 30px;text-align:center}
+.ticket-in img{width:200px;margin:0 auto 6px;filter:drop-shadow(0 0 18px rgba(255,130,30,.4))}
+.ticket ul{list-style:none;margin:22px 0 0;text-align:left;display:grid;gap:0}
+.ticket li{display:flex;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid rgba(255,140,50,.12);font-size:16px}
+.ticket li:last-child{border-bottom:0}
+.ticket li svg{flex:0 0 22px;width:22px;height:22px;stroke:var(--orange)}
+.ticket li b{color:var(--gold1);font-weight:600}
+.badge{display:inline-block;margin-top:6px;padding:7px 14px;border-radius:999px;background:rgba(255,122,26,.12);border:1px solid rgba(255,140,50,.35);color:var(--orange2);font:800 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.trust{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:12px;color:var(--muted)}
+.trust span{display:flex;align-items:center;gap:6px}
+.trust svg{width:15px;height:15px;stroke:var(--orange)}
+
+/* mentor */
+.mentor-photo{
+  position:relative;width:min(100%,380px);margin:40px auto 0;aspect-ratio:4/5;border-radius:24px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 70%,rgba(255,110,20,.45),rgba(255,110,20,.05) 60%),#120b06;
+  border:1px solid var(--line);
+}
+.mentor-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(1) contrast(1.08);transition:filter 1.2s}
+.mentor-photo::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 60px rgba(0,0,0,.55);background:linear-gradient(180deg,rgba(10,7,5,.25),transparent 30%)}
+.mentor-photo.in img{filter:grayscale(0) contrast(1.02)}
+.mentor-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:35%;background:linear-gradient(to top,#0e0805,transparent)}
+.mentor-photo .tag{position:absolute;left:0;right:0;bottom:18px;z-index:2;text-align:center;font:800 13px Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold1)}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.stat{background:linear-gradient(180deg,#1b120b,#110a06);border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center}
+.stat b{display:block;font:900 clamp(30px,7vw,44px)/1 Montserrat,sans-serif;color:var(--orange);text-shadow:0 0 24px rgba(255,122,26,.35)}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted);line-height:1.4}
+.bio{margin-top:30px;color:#d8cdc2;font-size:17px;display:grid;gap:16px}
+.bio strong{color:var(--gold1);font-weight:600}
+.quote{margin-top:28px;padding:6px 0 6px 22px;border-left:3px solid var(--orange);font:700 clamp(19px,4.2vw,23px)/1.4 Montserrat,sans-serif}
+
+/* final */
+.final{text-align:center;overflow:hidden;isolation:isolate}
+.final::before{content:"";position:absolute;left:50%;bottom:-300px;width:900px;height:600px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,110,20,.32),transparent 60%);z-index:-1}
+.final .anvil{width:150px;margin:0 auto 26px;filter:drop-shadow(0 0 30px rgba(255,120,30,.6));animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.final h2{font:900 clamp(28px,6.6vw,46px)/1.15 Montserrat,sans-serif;max-width:640px;margin:14px auto 0}
+
+footer{border-top:1px solid rgba(255,140,50,.12);padding:30px 0 110px;text-align:center;color:#7d6f63;font-size:13px}
+
+/* CTA fixo no celular */
+.sticky{
+  position:fixed;left:12px;right:12px;bottom:12px;z-index:50;
+  transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.sticky.show{transform:none}
+.sticky .btn{margin:0 auto;max-width:520px;padding:17px 20px;animation:none;box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 30px rgba(255,110,20,.4)}
+
+/* formulário de inscrição */
+.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;padding:0;
+  background:rgba(5,3,2,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal.open{opacity:1;visibility:visible}
+.modal-box{position:relative;width:100%;max-width:520px;max-height:94vh;overflow:auto;
+  background:linear-gradient(180deg,#1c130c,#0e0805);border:1px solid rgba(255,140,50,.35);border-bottom:0;
+  border-radius:24px 24px 0 0;padding:30px 22px 26px;box-shadow:0 -20px 80px rgba(255,110,20,.25);
+  transform:translateY(40px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.modal.open .modal-box{transform:none}
+@media (min-width:600px){.modal{align-items:center;padding:20px}.modal-box{border-radius:24px;border-bottom:1px solid rgba(255,140,50,.35);padding:36px 32px 30px}}
+.modal-x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.modal-box img{width:150px;margin:0 auto 6px}
+.modal-box h3{font:800 22px/1.25 Montserrat,sans-serif;text-align:center}
+.modal-box .msub{text-align:center;color:var(--muted);font-size:15px;margin:8px 0 20px}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font:700 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold1);margin-bottom:7px}
+.field input,.field select{width:100%;padding:15px 16px;border-radius:12px;border:1px solid rgba(255,140,50,.25);background:#0b0705;color:var(--text);font:500 16px Inter,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.field select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ff7a1a' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 16px center}
+.field input:focus,.field select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,122,26,.18)}
+.field input::placeholder{color:#6f6157}
+.modal-box .btn{margin-top:8px;max-width:none;animation:none;cursor:pointer;border:0}
+.modal-box .btn[disabled]{opacity:.7;cursor:wait}
+.form-err{color:#ff8a65;font-size:14px;text-align:center;margin-top:10px;min-height:1em}
+.priv{text-align:center;font-size:12px;color:#7d6f63;margin-top:12px}
+.ok{text-align:center;display:none}
+.ok .check{width:72px;height:72px;margin:6px auto 16px;border-radius:50%;display:grid;place-items:center;background:rgba(255,122,26,.15);border:1px solid rgba(255,140,50,.5);box-shadow:0 0 40px rgba(255,122,26,.35)}
+.ok .check svg{width:34px;height:34px;stroke:var(--orange)}
+.sent form{display:none}.sent .ok{display:block}
+
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+@media (min-width:768px){
+  .topbar{font-size:13px}
+  .hero{padding-top:50px}
+  section{padding:110px 0}
+  .pillar{padding:28px 28px 28px 96px}
+  .pillar .ic{left:26px;top:28px;width:50px;height:50px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">Exclusivo para donos de empresas com 5 a 500 funcionários</div>
+
+<!-- HERO -->
+<header class="hero">
+  <canvas id="embers"></canvas>
+  <div class="wrap">
+    <div class="portrait">
+      <div class="arch"></div>
+      <div class="arch-line"></div>
+      <img class="sandro" src="sandro.webp" alt="Sandro Savegnago" width="900" height="1350" fetchpriority="high">
+    </div>
+    <img class="logo" src="logo-forja.webp" alt="FORJA — Sandro Savegnago — Forjando Empresários Fortes" width="800" height="533">
+
+    <div class="meta rv">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Sábado, 12/12/2026</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-6.6-8-13a8 8 0 0 1 16 0c0 6.4-8 13-8 13z"/><circle cx="12" cy="9" r="3"/></svg>Ribeirão Preto-SP</span>
+    </div>
+
+    <a href="#vaga" class="btn cta rv d1" style="margin-top:24px">Garanta sua vaga na Forja <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+
+    <h1 class="rv d2">Imagine você conquistar <span class="gold">até 5 anos de resultados</span> em até <span class="orange">12 meses</span></h1>
+
+    <p class="lead rv d3">A FORJA reúne a experiência de quem construiu empresas do zero para você enfrentar seus desafios com método e decisão.</p>
+
+    <div class="countdown rv d4" id="countdown" aria-label="Contagem regressiva para a FORJA">
+      <div class="cd"><b id="cd-d">00</b><span>dias</span></div>
+      <div class="cd"><b id="cd-h">00</b><span>horas</span></div>
+      <div class="cd"><b id="cd-m">00</b><span>min</span></div>
+      <div class="cd"><b id="cd-s">00</b><span>seg</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="band" aria-hidden="true">
+  <div class="band-track">
+    <span>Forjando empresários fortes <img src="bigorna.webp" alt=""> Liderança <img src="bigorna.webp" alt=""> Vendas <img src="bigorna.webp" alt=""> Marketing <img src="bigorna.webp" alt=""> Gestão <img src="bigorna.webp" alt=""> Escala <img src="bigorna.webp" alt=""></span>
+    <span>Forjando empresários fortes <img src="bigorna.webp" alt=""> Liderança <img src="bigorna.webp" alt=""> Vendas <img src="bigorna.webp" alt=""> Marketing <img src="bigorna.webp" alt=""> Gestão <img src="bigorna.webp" alt=""> Escala <img src="bigorna.webp" alt=""></span>
+  </div>
+</div>
+
+<!-- DOR -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow rv">Seja sincero</span>
+    <h2 class="h2 rv d1">Isso acontece na <span class="gold">sua empresa?</span></h2>
+    <ul class="pains">
+      <li class="rv d1"><span class="x">!</span>Você decide tudo e, quando você para, a empresa para junto.</li>
+      <li class="rv d2"><span class="x">!</span>O time espera ordens em vez de tomar iniciativa.</li>
+      <li class="rv d3"><span class="x">!</span>O faturamento cresce, mas sobra pouco no fim do mês.</li>
+      <li class="rv d4"><span class="x">!</span>Você sabe o que precisa mudar, mas continua adiando a decisão.</li>
+    </ul>
+    <p class="yes rv">Se você disse sim a qualquer item,<br>a <span class="gold">FORJA é para você.</span></p>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section style="background:linear-gradient(180deg,transparent,rgba(255,110,20,.05),transparent)">
+  <div class="wrap">
+    <span class="eyebrow rv">O conteúdo</span>
+    <h2 class="h2 rv d1">O que você pode aprender com <span class="gold">Sandro na Forja</span></h2>
+    <p class="sub rv d2">Uma experiência prática para empresários que desejam crescer, estruturar e escalar seus negócios.</p>
+
+    <div class="pillars">
+      <article class="pillar rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg></div>
+        <h3>Liderança</h3>
+        <p>Como construir líderes e desenvolver equipes de alta performance.</p>
+      </article>
+      <article class="pillar rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <h3>Vendas</h3>
+        <p>Estratégias para aumentar resultados e criar uma máquina comercial.</p>
+      </article>
+      <article class="pillar rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></div>
+        <h3>Marketing</h3>
+        <p>Como posicionar sua empresa e atrair mais clientes.</p>
+      </article>
+      <article class="pillar rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>Gestão</h3>
+        <p>Como organizar processos, pessoas e indicadores.</p>
+      </article>
+      <article class="pillar rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+        <h3>Visão Estratégica</h3>
+        <p>Como ampliar sua visão do negócio, fortalecer os processos e impulsionar o crescimento da empresa.</p>
+      </article>
+      <article class="pillar rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h-6l3-7z"/><path d="M5 22V12h14v10"/><path d="M9 22v-5h6v5"/></svg></div>
+        <h3>Escala Empresarial</h3>
+        <p>Como preparar sua empresa para crescer sem depender exclusivamente de você.</p>
+      </article>
+    </div>
+
+    <div class="transform rv">
+      <small>A grande transformação</small>
+      <p>Deixar de ser o empresário que resolve tudo para se tornar <span class="gold">o líder que constrói uma empresa capaz de crescer</span> com pessoas, processos e gestão.</p>
+    </div>
+
+    <a href="#vaga" class="btn cta rv">Quero fazer parte da Forja <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<!-- CARTÃO DO EVENTO -->
+<section class="ticket-sec" id="vaga">
+  <div class="wrap">
+    <h2 class="h2 rv">Não perca essa chance,<br>garanta hoje a <span class="gold">sua vaga!</span></h2>
+    <div class="ticket rv d1">
+      <div class="ticket-in">
+        <img src="logo-forja.webp" alt="FORJA" width="800" height="533">
+        <span class="badge">Vagas limitadas</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span><b>Sábado, 12 de dezembro de 2026</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-6.6-8-13a8 8 0 0 1 16 0c0 6.4-8 13-8 13z"/><circle cx="12" cy="9" r="3"/></svg><span>Evento presencial em <b>Ribeirão Preto-SP</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Liderança, vendas, marketing, gestão, visão estratégica e escala</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Experiência prática com <b>Sandro Savegnago</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Exclusivo para donos de empresas com <b>5 a 500 funcionários</b></span></li>
+        </ul>
+        <a href="#" class="btn cta buy" style="margin-top:24px">Garanta sua vaga na Forja <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Inscrição segura</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>Vagas limitadas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENTOR -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow rv">Quem vai te forjar</span>
+    <h2 class="h2 rv d1">Conheça <span class="gold">Sandro Savegnago</span></h2>
+
+    <div class="mentor-photo rv d2" id="mentorPhoto">
+      <img src="sandro-conheca.webp" alt="Sandro Savegnago" width="900" height="1125" loading="lazy">
+      <div class="tag">Sandro Savegnago</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat rv"><b data-count="25" data-prefix="+">+0</b><span>anos de experiência empresarial</span></div>
+      <div class="stat rv d1"><b data-count="4" data-prefix="+">+0</b><span>empresas com participação</span></div>
+      <div class="stat rv d2"><b data-count="3500" data-prefix="+">+0</b><span>clientes atendidos</span></div>
+      <div class="stat rv d3"><b data-count="18" data-prefix="+">+0</b><span>países com máquinas exportadas</span></div>
+    </div>
+
+    <div class="bio">
+      <p class="rv">Empresário, consultor e mentor industrial, com mais de 25 anos de experiência empresarial. <strong>Fundador e CEO do Grupo Trapani</strong>, Sandro construiu sua trajetória na prática, superando desafios e transformando conhecimento em resultados.</p>
+      <p class="rv">Idealizador da FORJA, ele compartilha os aprendizados de quem começou do zero, enfrentou crises e construiu negócios, ajudando pessoas a romper limitações, fortalecer a mentalidade e transformar decisões em resultados.</p>
+    </div>
+    <p class="quote rv">Sua autoridade não vem apenas do que ensina, mas <span class="gold">do que vive, enfrenta e constrói diariamente.</span></p>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <img class="anvil rv" src="bigorna.webp" alt="" width="300" height="160">
+    <span class="eyebrow rv">FORJA, 12 de dezembro</span>
+    <h2 class="rv d1">Grandes pessoas são <span class="gold">forjadas pelos desafios</span> que decidem enfrentar.</h2>
+    <p class="sub rv d2">Um dia para despertar sua consciência e tomar a decisão que pode transformar sua história.</p>
+    <a href="#vaga" class="btn cta rv d3">Garanta sua vaga na Forja <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Sandro Savegnago · A FORJA — Forjando empresários fortes</div>
+</footer>
+
+<div class="sticky" id="sticky"><a href="#vaga" class="btn">Garanta sua vaga <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-box" id="mbox">
+    <button class="modal-x" type="button" aria-label="Fechar" data-close>&times;</button>
+    <img src="logo-forja.webp" alt="FORJA" width="800" height="533">
+    <form id="form" novalidate>
+      <h3 id="mTitle">Garanta sua vaga na <span class="gold">FORJA</span></h3>
+      <p class="msub">Preencha seus dados e nossa equipe entra em contato.</p>
+      <label class="field"><span>Nome</span><input name="nome" autocomplete="name" placeholder="Seu nome completo" required maxlength="120"></label>
+      <label class="field"><span>WhatsApp</span><input name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(16) 99999-9999" required maxlength="20"></label>
+      <label class="field"><span>O que você faz?</span><input name="oque" placeholder="Ex.: dono de indústria, comércio, serviços…" required maxlength="200"></label>
+      <label class="field"><span>Faturamento mensal da empresa</span>
+        <select name="faturamento" required>
+          <option value="" selected disabled>Selecione</option>
+          <option>Até R$ 50 mil</option>
+          <option>De R$ 50 mil a R$ 100 mil</option>
+          <option>De R$ 100 mil a R$ 500 mil</option>
+          <option>De R$ 500 mil a R$ 1 milhão</option>
+          <option>Acima de R$ 1 milhão</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Quero minha vaga <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="form-err" id="ferr" role="alert"></p>
+      <p class="priv">Seus dados ficam só com a equipe da FORJA.</p>
+    </form>
+    <div class="ok">
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3>Recebemos seus dados!</h3>
+      <p class="msub">Em breve nossa equipe chama você no WhatsApp para confirmar sua vaga na FORJA.</p>
+      <a class="btn" id="okBtn" href="#" data-close style="margin-top:6px">Fechar</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====== CONFIGURAÇÃO ======
+   As inscrições vão para o Google Forms "Inscrições FORJA", que grava na planilha "Inscrições FORJA".
+   LINK_DEPOIS: (opcional) para onde mandar a pessoa depois de enviar — ex.: checkout ou WhatsApp. */
+const FORMS_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc3AtjH9zKkyNlP6w7uaXrpnapqNM_EGlLGc8f3U-sBAxgemg/formResponse";
+const CAMPOS = { nome:"entry.2071353371", telefone:"entry.1030333192", oque:"entry.1302245527", faturamento:"entry.873161858" };
+const LINK_DEPOIS  = "";
+/* ========================== */
+
+const modal=document.getElementById("modal"),mbox=document.getElementById("mbox"),form=document.getElementById("form"),ferr=document.getElementById("ferr");
+function abrir(){mbox.classList.remove("sent");modal.classList.add("open");document.body.style.overflow="hidden";setTimeout(()=>form.nome.focus(),350)}
+function fechar(){modal.classList.remove("open");document.body.style.overflow=""}
+document.querySelectorAll(".btn").forEach(b=>{if(!mbox.contains(b))b.addEventListener("click",e=>{e.preventDefault();abrir()})});
+modal.addEventListener("click",e=>{if(e.target===modal||e.target.closest("[data-close]")){e.preventDefault();fechar()}});
+addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});
+
+/* máscara do telefone */
+form.telefone.addEventListener("input",e=>{
+  let d=e.target.value.replace(/\D/g,"").slice(0,11);
+  e.target.value=d.length>10?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>6?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d;
+});
+
+form.addEventListener("submit",async e=>{
+  e.preventDefault();ferr.textContent="";
+  const f=Object.fromEntries(new FormData(form));
+  if(!f.nome||f.nome.trim().length<3)return ferr.textContent="Digite seu nome.",form.nome.focus();
+  if(f.telefone.replace(/\D/g,"").length<10)return ferr.textContent="Digite um WhatsApp válido com DDD.",form.telefone.focus();
+  if(!f.oque||!f.oque.trim())return ferr.textContent="Conte o que você faz.",form.oque.focus();
+  if(!f.faturamento)return ferr.textContent="Selecione o faturamento.",form.faturamento.focus();
+  const btn=form.querySelector("button[type=submit]");btn.disabled=true;btn.firstChild.textContent="Enviando… ";
+  try{
+    const body=new URLSearchParams();
+    for(const k in CAMPOS)body.append(CAMPOS[k],String(f[k]||"").trim());
+    await fetch(FORMS_URL,{method:"POST",mode:"no-cors",body});
+    mbox.classList.add("sent");form.reset();
+    if(LINK_DEPOIS){const ok=document.getElementById("okBtn");ok.textContent="Continuar";ok.removeAttribute("data-close");ok.href=LINK_DEPOIS;setTimeout(()=>location.href=LINK_DEPOIS,2500)}
+  }catch(err){ferr.textContent="Não foi possível enviar agora. Tente de novo em instantes."}
+  finally{btn.disabled=false;btn.firstChild.textContent="Quero minha vaga "}
+});
+
+/* revelar ao rolar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".rv,#mentorPhoto").forEach(el=>io.observe(el));
+
+/* números subindo */
+const fmt=n=>n.toLocaleString("pt-BR");
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;co.unobserve(e.target);
+  const el=e.target,to=+el.dataset.count,p=el.dataset.prefix||"",t0=performance.now(),dur=1800;
+  (function tick(t){const k=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=p+fmt(v);if(k<1)requestAnimationFrame(tick)})(t0);
+}),{threshold:.6});
+document.querySelectorAll("[data-count]").forEach(el=>co.observe(el));
+
+/* contagem regressiva — 12/12/2026 08:00 (Brasília) */
+const alvo=new Date("2026-12-12T08:00:00-03:00").getTime();
+const pad=n=>String(n).padStart(2,"0");
+function cd(){
+  let s=Math.max(0,Math.floor((alvo-Date.now())/1000));
+  if(s===0){document.getElementById("countdown").style.display="none";return}
+  const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  cd_d.textContent=pad(d);cd_h.textContent=pad(h);cd_m.textContent=pad(m);cd_s.textContent=pad(s);
+}
+const cd_d=document.getElementById("cd-d"),cd_h=document.getElementById("cd-h"),cd_m=document.getElementById("cd-m"),cd_s=document.getElementById("cd-s");
+cd();setInterval(cd,1000);
+
+/* luz seguindo o mouse nos cards */
+document.querySelectorAll(".pillar").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}));
+
+/* botão fixo depois do topo, some na seção de inscrição */
+const sticky=document.getElementById("sticky"),hero=document.querySelector(".hero"),vaga=document.getElementById("vaga");
+let pastHero=false,onVaga=false;
+const upd=()=>sticky.classList.toggle("show",pastHero&&!onVaga);
+new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting;upd()}).observe(hero);
+new IntersectionObserver(([e])=>{onVaga=e.isIntersecting;upd()},{threshold:.2}).observe(vaga);
+
+/* faíscas subindo no topo */
+(function(){
+  const c=document.getElementById("embers");if(!c||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const x=c.getContext("2d");let w,h,ps=[];const dpr=Math.min(2,devicePixelRatio||1);
+  function size(){w=c.offsetWidth;h=c.offsetHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener("resize",size);
+  const N=Math.round(Math.min(70,w/9));
+  const mk=(init)=>({x:Math.random()*w,y:init?Math.random()*h:h+10,r:Math.random()*1.8+.5,vy:Math.random()*.7+.25,vx:(Math.random()-.5)*.3,life:0,max:Math.random()*400+250,ph:Math.random()*6.28});
+  for(let i=0;i<N;i++)ps.push(mk(true));
+  let vis=true;new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(c);
+  (function loop(){
+    requestAnimationFrame(loop);if(!vis)return;
+    x.clearRect(0,0,w,h);x.globalCompositeOperation="lighter";
+    for(const p of ps){
+      p.life++;p.y-=p.vy;p.ph+=.03;p.x+=p.vx+Math.sin(p.ph)*.25;
+      const a=Math.max(0,1-p.life/p.max)*(.55+.45*Math.sin(p.ph*3));
+      const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+      g.addColorStop(0,`rgba(255,200,120,${a})`);g.addColorStop(.35,`rgba(255,122,26,${a*.6})`);g.addColorStop(1,"rgba(255,90,10,0)");
+      x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,6.28);x.fill();
+      if(p.life>p.max||p.y<-10)Object.assign(p,mk(false));
+    }
+  })();
+})();
+</script>
+</body>
+</html>
